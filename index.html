@@ -1,40 +1,470 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Flow IPTV — Your player for live TV &amp; VOD</title>
-  <link rel="icon" type="image/png" href="logo.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="meta.title">Flow IPTV — The ad-free player for your M3U and Xtream playlists</title>
+  <meta name="description" data-i18n-attr="content:meta.desc" content="Flow IPTV is the elegant, ad-free player for your own IPTV playlists on iPhone, iPad and Apple TV: channel surfing, 7-day guide, catch-up, Multiview, movies and series. No account, no tracking. Flow provides no content.">
+  <meta name="theme-color" content="#07071a">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-itunes-app" content="app-id=6790422753">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Flow IPTV">
+  <meta property="og:description" data-i18n-attr="content:meta.desc" content="Flow IPTV is the elegant, ad-free player for your own IPTV playlists on iPhone, iPad and Apple TV: channel surfing, 7-day guide, catch-up, Multiview, movies and series. No account, no tracking. Flow provides no content.">
+  <meta property="og:image" content="https://kevin-margueritte.github.io/flow-iptv-site/assets/brand/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
+  <script>
+    /* Choix de la langue avant le premier affichage : ?lang=, puis le choix mémorisé, puis la langue du navigateur. */
+    (function () {
+      var d = document.documentElement, ok = ["en", "fr", "de", "es", "it", "pt"], lang = null;
+      try { var q = new URLSearchParams(location.search).get("lang"); if (q && ok.indexOf(q.slice(0, 2))>= 0) lang = q.slice(0, 2); } catch (e) {}
+      if (!lang) { try { var s = localStorage.getItem("flow-lang"); if (s && ok.indexOf(s)>= 0) lang = s; } catch (e) {} }
+      if (!lang) {
+        var list = navigator.languages || [navigator.language || "en"];
+        for (var i = 0; i < list.length && !lang; i++) { var c = String(list[i]).slice(0, 2).toLowerCase(); if (ok.indexOf(c)>= 0) lang = c; }
+      }
+      lang = lang || "en";
+      window.FLOW_LANG = lang;
+      d.className = "js" + (lang !== "en" ? " i18n-wait" : "");
+    })();
+  </script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" opacity=".35"/><path d="M8 12.4l2.7 2.6L16.2 9.4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5" opacity=".35"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+    <symbol id="i-noads" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M5.5 5.5l13 13"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.4-3.6 4.4-5.5 8-5.5s6.6 1.9 8 5.5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 20L20 4"/></symbol>
+    <symbol id="i-device" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3" stroke-linecap="round"/></symbol>
+    <symbol id="i-num" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 6h10M10 12h10M10 18h10M4 5l1.5-1v4.5M3.5 13.2c.3-.8 1-1.2 1.7-1.2.9 0 1.5.6 1.5 1.3 0 1.2-3.2 2.2-3.2 3.7h3.3"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5" stroke-linecap="round"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c1-3.2 3.4-5 6.5-5s5.5 1.8 6.5 5"/><path d="M15.5 5.2a3.5 3.5 0 0 1 0 6.6M18 15.3c1.6.8 2.8 2.4 3.5 4.7"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+    <symbol id="i-cc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M6.5 14.5h5M13.5 14.5h4M6.5 11h2.5M11 11h6.5"/></symbol>
+    <symbol id="i-widget" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main" data-i18n="nav.skip">Skip to content</a>
+
+<header class="nav" id="top">
   <div class="wrap">
-    <header>
-      <img class="logo" src="logo.png" alt="Flow IPTV">
-      <h1>Flow IPTV</h1>
-    </header>
+    <a class="brand" href="./" aria-label="Flow IPTV">
+      <img src="assets/brand/icon-96.webp" width="32" height="32" alt="">
+      <span>Flow IPTV</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#live" data-i18n="nav.features">Features</a>
+      <a href="#appletv">Apple TV</a>
+      <a href="#premium" data-i18n="nav.premium">Premium</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <div class="nav-end">
+      <label class="lang">
+        <span class="sr" data-i18n="nav.lang">Language</span>
+        <svg aria-hidden="true"><use href="#i-globe"/></svg>
+        <select id="lang-select">
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="es">Español</option>
+          <option value="it">Italiano</option>
+          <option value="pt">Português</option>
+        </select>
+      </label>
+      <a class="btn-store-sm" href="https://apps.apple.com/app/id6790422753"><svg aria-hidden="true"><use href="#i-apple"/></svg><span data-i18n="nav.get">Get the app</span></a>
+    </div>
+  </div>
+</header>
 
-    <h2>Your player for live TV, movies &amp; series</h2>
-    <p>Flow IPTV is a polished media player for your own IPTV playlists (Xtream Codes or M3U)
-    on iPhone and iPad. Live TV, movies, series, offline downloads, resume playback, AirPlay
-    and multiple profiles.</p>
+<main id="main">
 
-    <div class="card">
-      <p><strong>Flow IPTV provides no content.</strong> It's a player: you connect the IPTV
-      subscription you already own.</p>
+  <!-- ===== Héros ===== -->
+  <section class="hero">
+    <div class="wrap hero-copy">
+      <p class="eyebrow rise">iPhone · iPad · Apple TV</p>
+      <h1 class="rise" style="--d:.08s" data-i18n="hero.title">Your IPTV,<br><span class="grad">finally beautiful.</span></h1>
+      <p class="lead rise" style="--d:.16s" data-i18n="hero.lead">The ad-free player for your own M3U and Xtream playlists. Paste your link: your channels, movies and series appear in seconds, with a real program guide.</p>
+      <div class="cta-row rise" style="--d:.24s">
+        <a class="badge" href="https://apps.apple.com/app/id6790422753">
+          <svg aria-hidden="true"><use href="#i-apple"/></svg>
+          <span><small data-i18n="badge.top">Download on the</small><b>App Store</b></span>
+        </a>
+        <button class="btn-ghost" type="button" data-open-film>
+          <span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
+          <span data-i18n="hero.film">Watch the film</span>
+          <span class="dur">0:29</span>
+        </button>
+      </div>
+      <ul class="chips rise" style="--d:.3s">
+        <li><svg aria-hidden="true"><use href="#i-noads"/></svg><span data-i18n="chip.ads">No ads</span></li>
+        <li><svg aria-hidden="true"><use href="#i-user"/></svg><span data-i18n="chip.account">No account</span></li>
+        <li><svg aria-hidden="true"><use href="#i-eye"/></svg><span data-i18n="chip.tracking">No tracking</span></li>
+      </ul>
+      <p class="notice rise" style="--d:.36s">
+        <svg aria-hidden="true"><use href="#i-info"/></svg>
+        <span data-i18n="hero.notice"><strong>Flow provides no channels or content.</strong> It’s a player for the IPTV subscription you already have.</span>
+      </p>
     </div>
 
-    <p>🇫🇷 <em>Flow IPTV est un lecteur multimédia pour vos propres playlists IPTV sur iPhone
-    et iPad. Il ne fournit aucun contenu : vous y connectez l'abonnement que vous possédez déjà.</em></p>
+    <div class="stage">
+      <figure class="dev tv rise" style="--d:.3s">
+        <div class="bezel"><div class="screen">
+          <picture data-shot="tv-home" data-w="1600,960" data-sizes="(min-width: 1140px) 860px, 82vw"><img data-i18n-attr="alt:alt.tvhome" alt="Flow on Apple TV: home screen with a full-screen featured movie" width="1600" height="900" fetchpriority="high"></picture>
+        </div></div>
+        <div class="stand"></div>
+      </figure>
+      <figure class="dev ipad rise" style="--d:.45s">
+        <div class="bezel"><div class="screen">
+          <picture data-shot="ipad-home" data-w="1000,600" data-sizes="(min-width: 1140px) 260px, 30vw"><img data-i18n-attr="alt:alt.ipadhome" alt="Flow on iPad: home screen with Continue Watching and posters" width="1000" height="1333"></picture>
+        </div></div>
+      </figure>
+      <figure class="dev iphone rise" style="--d:.55s">
+        <div class="bezel"><div class="screen">
+          <picture data-shot="iphone-home" data-w="640,400" data-sizes="(min-width: 1140px) 160px, 22vw"><img data-i18n-attr="alt:alt.iphonehome" alt="Flow on iPhone: home screen" width="640" height="1391"></picture>
+        </div></div>
+      </figure>
+    </div>
+  </section>
 
-    <p>
-      📄 <a href="privacy.html">Privacy Policy / Politique de confidentialité</a><br>
-      🛟 <a href="support.html">Support</a>
-    </p>
+  <!-- ===== Chiffres ===== -->
+  <section class="stats" aria-label="Flow IPTV">
+    <div class="wrap">
+      <ul>
+        <li class="reveal"><b data-i18n="stat.1.b">7 days</b><span data-i18n="stat.1.s">of program guide, plus catch-up when your provider offers it</span></li>
+        <li class="reveal" style="--d:.08s"><b data-i18n="stat.2.b">4 live</b><span data-i18n="stat.2.s">channels at once with Multiview</span></li>
+        <li class="reveal" style="--d:.16s"><b data-i18n="stat.3.b">0 ads</b><span data-i18n="stat.3.s">no tracking, no account to create</span></li>
+        <li class="reveal" style="--d:.24s"><b data-i18n="stat.4.b">3 screens</b><span data-i18n="stat.4.s">iPhone, iPad and Apple TV, synced with iCloud</span></li>
+      </ul>
+    </div>
+  </section>
 
-    <footer>
-      © 2026 Kévin Margueritte
-    </footer>
+  <!-- ===== Télé en direct ===== -->
+  <section class="section glow-t" id="live">
+    <div class="wrap feature">
+      <div class="copy reveal">
+        <p class="kicker" data-i18n="live.kicker">Live TV</p>
+        <h2 class="h2" data-i18n="live.title">Channel surf<br><span class="grad">like real TV.</span></h2>
+        <p class="body" data-i18n="live.body">Swipe, or press ▲ ▼ on the remote: the banner shows the channel and what’s on, and the channel list stays one tap away in the player.</p>
+        <ul class="points">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="live.p1"><strong>My Channels:</strong> your favorites, numbered, in the order you choose.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="live.p2">The last channel you watched comes back at launch.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="live.p3">Search channels, movies, series and what’s on TV right now.</span></li>
+        </ul>
+      </div>
+      <div class="visual reveal" style="--d:.1s">
+        <div class="halo"></div>
+        <figure class="dev tv">
+            <div class="bezel"><div class="screen">
+              <picture data-shot="tv-zap-banner" data-w="1600,960" data-sizes="(min-width: 1140px) 640px, 92vw"><img data-i18n-attr="alt:alt.zap" alt="Live channel on Apple TV with the channel banner showing what’s on and what’s next" width="1600" height="900" loading="lazy"></picture>
+            </div></div>
+            <div class="stand"></div>
+          </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Multiview ===== -->
+  <section class="section center glow-v" id="multiview">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="kicker"><span data-i18n="mv.kicker">Multiview</span> <span class="pill">Flow Premium</span></p>
+        <h2 class="h2" data-i18n="mv.title">Up to 4 live channels<br><span class="grad">at once.</span></h2>
+        <p class="body" data-i18n="mv.body">Follow the match without missing the news: up to 4 live channels side by side on iPad and Apple TV, 2 on iPhone.</p>
+      </div>
+      <div class="mv-visual reveal" style="--d:.1s">
+        <figure class="dev ipad landscape">
+          <div class="bezel"><div class="screen">
+            <picture data-shot="ipad-multiview" data-w="1400,800" data-sizes="(min-width: 1060px) 940px, 92vw"><img data-i18n-attr="alt:alt.mv" alt="Multiview on iPad: four live channels in a grid" width="1400" height="1050" loading="lazy"></picture>
+          </div></div>
+        </figure>
+      </div>
+      <div class="mv-tags reveal">
+        <span class="tag" data-i18n="mv.t1"><b>4</b> on iPad and Apple TV</span>
+        <span class="tag" data-i18n="mv.t2"><b>2</b> on iPhone</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Guide et replay ===== -->
+  <section class="section glow-t" id="guide">
+    <div class="wrap feature flip">
+      <div class="copy reveal">
+        <p class="kicker" data-i18n="guide.kicker">Guide &amp; catch-up</p>
+        <h2 class="h2" data-i18n="guide.title">The whole schedule,<br><span class="grad">at a glance.</span></h2>
+        <p class="body" data-i18n="guide.body">A full grid program guide across 7 days. Missed something? Watch it again up to 7 days later, when your provider offers catch-up.</p>
+        <ul class="points">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="guide.p1"><strong>Reminders:</strong> spot a show you like and Flow lets you know before it starts.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="guide.p2">Filter by category, or jump to now and tonight.</span></li>
+        </ul>
+      </div>
+      <div class="visual reveal" style="--d:.1s">
+        <div class="halo"></div>
+        <div class="duo with-card">
+          <figure class="dev tv">
+            <div class="bezel"><div class="screen">
+              <picture data-shot="tv-guide" data-w="1600,960" data-sizes="(min-width: 1140px) 640px, 92vw"><img data-i18n-attr="alt:alt.guide" alt="Grid program guide on Apple TV" width="1600" height="900" loading="lazy"></picture>
+            </div></div>
+          </figure>
+          <div class="float-card">
+            <picture data-shot="replay-card" data-w="1200,700" data-sizes="(min-width: 1140px) 460px, 70vw"><img data-i18n-attr="alt:alt.replay" alt="Program card with a Watch replay button" width="1200" height="319" loading="lazy"></picture>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Films et séries ===== -->
+  <section class="section glow-v" id="movies">
+    <div class="wrap feature">
+      <div class="copy reveal">
+        <p class="kicker" data-i18n="mov.kicker">Movies &amp; series</p>
+        <h2 class="h2" data-i18n="mov.title">Your movies and series,<br><span class="grad">in the big format.</span></h2>
+        <p class="body" data-i18n="mov.body">Posters, a Continue Watching row and big detail pages on iPad and Apple TV. Native playback first, with a VLC engine for MKV, AVI, TS, HEVC and more.</p>
+        <ul class="points">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="mov.p1">Preferred audio and subtitle languages, with readable track names.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="mov.p2">Picture in Picture.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="mov.p3">Downloads to watch offline and resume where you left off, with <strong>Flow Premium</strong>.</span></li>
+        </ul>
+      </div>
+      <div class="visual reveal" style="--d:.1s">
+        <div class="halo"></div>
+        <div class="duo with-card left-card">
+          <figure class="dev tv">
+            <div class="bezel"><div class="screen">
+              <picture data-shot="tv-series-detail" data-w="1600,960" data-sizes="(min-width: 1140px) 640px, 92vw"><img data-i18n-attr="alt:alt.series" alt="Series detail page on Apple TV" width="1600" height="900" loading="lazy"></picture>
+            </div></div>
+          </figure>
+          <div class="float-card">
+            <picture data-shot="episodes-card" data-w="1200,700" data-sizes="(min-width: 1140px) 460px, 70vw"><img data-i18n-attr="alt:alt.movie" alt="Episodes of a series, with the one in progress marked" width="1200" height="278" loading="lazy"></picture>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Apple TV ===== -->
+  <section class="section glow-t" id="appletv">
+    <div class="wrap feature flip">
+      <div class="copy reveal">
+        <p class="kicker">Apple TV</p>
+        <h2 class="h2" data-i18n="tv.title">Add it on iPhone.<br><span class="grad">Watch it on TV.</span></h2>
+        <p class="body" data-i18n="tv.body">Scan the QR code on your TV with your iPhone, paste your link, done: nothing to type with the remote. The details go straight from your phone to your Apple TV, on your home network.</p>
+        <ul class="points">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="tv.p1">Full-screen hero and Top Shelf.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="tv.p2">Widgets, Siri and shortcuts to start a channel in one step.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="tv.p3">iCloud sync for your sources, favorites and progress.</span></li>
+        </ul>
+      </div>
+      <div class="visual reveal" style="--d:.1s">
+        <div class="halo"></div>
+        <figure class="dev tv">
+          <div class="bezel"><div class="screen">
+            <picture data-shot="tv-pairing" data-w="1600,960" data-sizes="(min-width: 1140px) 680px, 92vw"><img data-i18n-attr="alt:alt.pairing" alt="Apple TV showing a QR code to add a playlist from iPhone" width="1600" height="900" loading="lazy"></picture>
+          </div></div>
+          <div class="stand"></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== À votre façon ===== -->
+  <section class="section" id="yours">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="kicker" data-i18n="yours.kicker">Made for you</p>
+        <h2 class="h2" data-i18n="yours.title">Your TV,<br><span class="grad">arranged your way.</span></h2>
+      </div>
+      <div class="bento">
+        <article class="card reveal"><div class="ico"><svg aria-hidden="true"><use href="#i-num"/></svg></div><h3 data-i18n="c1.t">My Channels</h3><p data-i18n="c1.p">Your favorites numbered 1, 2, 3… in the order you choose.</p></article>
+        <article class="card reveal" style="--d:.06s"><div class="ico"><svg aria-hidden="true"><use href="#i-layers"/></svg></div><h3 data-i18n="c2.t">Categories</h3><p data-i18n="c2.p">Hide the ones you never watch and reorder the rest.</p></article>
+        <article class="card reveal" style="--d:.12s"><div class="ico"><svg aria-hidden="true"><use href="#i-users"/></svg></div><h3 data-i18n="c3.t">Profiles</h3><p data-i18n="c3.p">One per person, with a Kids profile and a parental PIN.</p></article>
+        <article class="card reveal" style="--d:.18s"><div class="ico"><svg aria-hidden="true"><use href="#i-search"/></svg></div><h3 data-i18n="c4.t">Search everything</h3><p data-i18n="c4.p">Channels, movies, series and what’s on TV right now.</p></article>
+        <article class="card reveal"><div class="ico"><svg aria-hidden="true"><use href="#i-film"/></svg></div><h3 data-i18n="c5.t">Plays it all</h3><p data-i18n="c5.p">Native playback first, a VLC engine for MKV, AVI, TS and HEVC.</p></article>
+        <article class="card reveal" style="--d:.06s"><div class="ico"><svg aria-hidden="true"><use href="#i-cc"/></svg></div><h3 data-i18n="c6.t">Your languages</h3><p data-i18n="c6.p">Preferred audio and subtitle tracks, with clear names.</p></article>
+        <article class="card reveal" style="--d:.12s"><div class="ico"><svg aria-hidden="true"><use href="#i-widget"/></svg></div><h3 data-i18n="c7.t">Widgets and Siri</h3><p data-i18n="c7.p">Start a channel in one step, from the Home Screen or with your voice.</p></article>
+        <article class="card reveal" style="--d:.18s"><div class="ico"><svg aria-hidden="true"><use href="#i-cloud"/></svg></div><h3 data-i18n="c8.t">iCloud sync</h3><p data-i18n="c8.p">Sources, favorites and progress follow you from screen to screen.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Confidentialité ===== -->
+  <section class="section" id="privacy" style="padding-top:0">
+    <div class="wrap">
+      <div class="privacy-block reveal">
+        <p class="kicker" data-i18n="priv.kicker">Privacy first</p>
+        <h2 class="h2" data-i18n="priv.title">No ads.<br><span class="grad">For good.</span></h2>
+        <p class="body" data-i18n="priv.body">No ads, no tracking, no account to create: your playlists and history stay on your devices and in your iCloud.</p>
+        <div class="trio">
+          <div><h3><svg aria-hidden="true"><use href="#i-user"/></svg><span data-i18n="priv.1.t">No account</span></h3><p data-i18n="priv.1.p">Nothing to sign up for: open the app and add your playlist.</p></div>
+          <div><h3><svg aria-hidden="true"><use href="#i-eye"/></svg><span data-i18n="priv.2.t">No tracking</span></h3><p data-i18n="priv.2.p">No analytics and no ads in the app. This website loads nothing from third parties either.</p></div>
+          <div><h3><svg aria-hidden="true"><use href="#i-device"/></svg><span data-i18n="priv.3.t">Stays with you</span></h3><p data-i18n="priv.3.p">Your password stays in the Apple Keychain, and the app only talks to the source you set up.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Film ===== -->
+  <section class="section glow-v" id="film" style="padding-top:0">
+    <div class="wrap film">
+      <div class="copy reveal">
+        <p class="kicker" data-i18n="film.kicker">In 29 seconds</p>
+        <h2 class="h2" data-i18n="film.title">See Flow<br><span class="grad">in action.</span></h2>
+        <p class="body" data-i18n="film.body">A quick tour on iPhone: home, movies, series, channel surfing, Multiview and the program guide.</p>
+        <div class="cta-row" style="justify-content:inherit">
+          <button class="btn-ghost" type="button" data-open-film>
+            <span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
+            <span data-i18n="film.btn">Play the film</span>
+            <span class="dur">0:29</span>
+          </button>
+        </div>
+      </div>
+      <figure class="dev iphone reveal" style="--d:.1s">
+        <div class="bezel"><div class="screen" style="aspect-ratio: 886 / 1920">
+          <img id="film-poster" src="assets/video/poster-en.webp" data-i18n-attr="alt:alt.film" alt="Opening frame of the Flow IPTV film on iPhone" width="590" height="1278" loading="lazy">
+          <button class="poster-btn" type="button" data-open-film><span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="sr" data-i18n="film.btn">Play the film</span></button>
+        </div></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== Premium ===== -->
+  <section class="section glow-t" id="premium">
+    <div class="wrap">
+      <div class="center reveal">
+        <p class="kicker">Flow Premium</p>
+        <h2 class="h2" data-i18n="prem.title">The essentials are free.<br><span class="grad">Premium goes further.</span></h2>
+        <p class="body" data-i18n="prem.body">Flow Premium is an optional in-app purchase. It unlocks player features, never channels or content.</p>
+      </div>
+      <div class="plans">
+        <div class="plan reveal">
+          <p class="label" data-i18n="prem.free.label">Included</p>
+          <h3 data-i18n="prem.free.title">Everything to watch TV</h3>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="prem.f1">Channel surfing and My Channels</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="prem.f2">7-day guide, catch-up and reminders</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="prem.f3">Movies and series, native and VLC playback</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="prem.f4">Search, profiles and parental PIN</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="prem.f5">Apple TV setup with a QR code</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="prem.f6">iCloud sync</span></li>
+          </ul>
+          <p class="free-note" data-i18n="prem.free.note">No ads, no time limit.</p>
+        </div>
+        <div class="plan premium reveal" style="--d:.1s">
+          <p class="label">Flow Premium</p>
+          <h3 data-i18n="prem.p.title">For those who watch a lot</h3>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="prem.p1">Multiview: up to 4 live channels at once</span></li>
+            <li><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="prem.p2">Downloads to watch offline</span></li>
+            <li><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="prem.p3">Resume playback</span></li>
+            <li><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="prem.p4">My List and watch history</span></li>
+            <li><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="prem.p5">My Channels in widgets and Top Shelf</span></li>
+          </ul>
+          <div class="price">
+            <p class="main" data-i18n="prem.price1">$5.99/year after a 7-day free trial</p>
+            <p class="alt" data-i18n="prem.price2">or $12.99 once, for life</p>
+          </div>
+        </div>
+      </div>
+      <p class="fine center reveal" style="margin-left:auto;margin-right:auto" data-i18n="prem.fine">The subscription is billed to your Apple account, renews automatically unless cancelled at least 24 hours before the end of the period, and can be managed in your account settings. Prices are those of the App Store listing; the App Store shows the exact price for your country. <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a></p>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="center reveal">
+        <h2 class="h2" data-i18n="faq.title">Questions</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary data-i18n="faq.1.q">Does Flow include channels?</summary>
+          <p class="answer" data-i18n="faq.1.a">No. Flow does not provide, sell or include any channels, streams or media. It’s a player: you add the playlist from an IPTV service you already subscribe to, and you are responsible for holding the rights to what you watch.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.2.q">What do I need to get started?</summary>
+          <p class="answer" data-i18n="faq.2.a">An M3U link (M3U8 works too) or Xtream codes, as sent by your provider: server, username and password. Just curious? A demo playlist with public channels and royalty-free movies is built in.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.3.q">Which devices does it work on?</summary>
+          <p class="answer" data-i18n="faq.3.a">iPhone, iPad and Apple TV. On Apple TV, add your playlist from your iPhone by scanning a QR code; iCloud keeps your sources, favorites and progress in sync.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.4.q">Is it free?</summary>
+          <p class="answer" data-i18n="faq.4.a">The essentials are free and ad-free. Flow Premium (Multiview, downloads, resume, My List, history, My Channels in widgets and Top Shelf) is optional: a yearly subscription with a 7-day free trial, or a one-time lifetime purchase.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.5.q">What happens to my data?</summary>
+          <p class="answer" data-i18n="faq.5.a">It stays on your devices and in your private iCloud. No account, no ads, no tracking: the app only talks to the source you set up. Details in the <a href="privacy.html">privacy policy</a>.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.6.q">How do I manage or restore Premium?</summary>
+          <p class="answer" data-i18n="faq.6.a">Manage or cancel it in iOS Settings → your name → Subscriptions, or in the app: Settings → Premium. To restore a purchase: Settings → Premium → Restore purchases. Anything else? <a href="support.html">Contact support</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Appel final ===== -->
+  <section class="section final glow-v" style="padding-top:0">
+    <div class="wrap reveal">
+      <img class="icon-big" src="assets/brand/icon-192.webp" width="112" height="112" alt="" loading="lazy">
+      <h2 class="h2" data-i18n="final.title">Ready in<br><span class="grad">30 seconds.</span></h2>
+      <p class="body lead" data-i18n="final.body">An M3U or M3U8 link, or Xtream codes. Demo playlist included.</p>
+      <div class="cta-row">
+        <a class="badge" href="https://apps.apple.com/app/id6790422753">
+          <svg aria-hidden="true"><use href="#i-apple"/></svg>
+          <span><small data-i18n="badge.top">Download on the</small><b>App Store</b></span>
+        </a>
+        <div class="qr">
+          <div class="code" aria-hidden="true">
+            <svg viewBox="0 0 31 31" shape-rendering="crispEdges"><path d="M1 1h7v1h-7zM9 1h1v1h-1zM13 1h1v1h-1zM15 1h3v1h-3zM19 1h2v1h-2zM22 1h1v1h-1zM25 1h1v1h-1zM27 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM15 2h2v1h-2zM19 2h1v1h-1zM21 2h2v1h-2zM24 2h3v1h-3zM28 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM15 3h2v1h-2zM20 3h2v1h-2zM23 3h6v1h-6zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM9 4h1v1h-1zM14 4h1v1h-1zM19 4h1v1h-1zM24 4h1v1h-1zM26 4h2v1h-2zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM15 5h1v1h-1zM18 5h1v1h-1zM21 5h5v1h-5zM27 5h1v1h-1zM29 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h4v1h-4zM14 6h1v1h-1zM20 6h2v1h-2zM25 6h1v1h-1zM1 7h7v1h-7zM11 7h5v1h-5zM19 7h3v1h-3zM23 7h1v1h-1zM25 7h3v1h-3zM9 8h2v1h-2zM12 8h1v1h-1zM14 8h2v1h-2zM18 8h2v1h-2zM21 8h1v1h-1zM25 8h5v1h-5zM1 9h1v1h-1zM3 9h1v1h-1zM5 9h5v1h-5zM12 9h2v1h-2zM16 9h1v1h-1zM18 9h1v1h-1zM21 9h5v1h-5zM27 9h3v1h-3zM1 10h1v1h-1zM5 10h2v1h-2zM8 10h3v1h-3zM15 10h1v1h-1zM17 10h1v1h-1zM21 10h2v1h-2zM25 10h1v1h-1zM28 10h1v1h-1zM1 11h1v1h-1zM3 11h2v1h-2zM6 11h5v1h-5zM13 11h1v1h-1zM16 11h3v1h-3zM21 11h2v1h-2zM25 11h1v1h-1zM27 11h1v1h-1zM1 12h3v1h-3zM6 12h1v1h-1zM8 12h2v1h-2zM11 12h1v1h-1zM16 12h1v1h-1zM18 12h3v1h-3zM23 12h3v1h-3zM27 12h1v1h-1zM29 12h1v1h-1zM1 13h3v1h-3zM5 13h1v1h-1zM7 13h1v1h-1zM15 13h1v1h-1zM18 13h3v1h-3zM24 13h1v1h-1zM26 13h2v1h-2zM2 14h1v1h-1zM5 14h1v1h-1zM11 14h4v1h-4zM19 14h3v1h-3zM25 14h1v1h-1zM28 14h1v1h-1zM1 15h3v1h-3zM6 15h3v1h-3zM11 15h1v1h-1zM14 15h2v1h-2zM19 15h1v1h-1zM22 15h1v1h-1zM25 15h3v1h-3zM1 16h3v1h-3zM8 16h4v1h-4zM13 16h4v1h-4zM20 16h6v1h-6zM29 16h1v1h-1zM1 17h4v1h-4zM6 17h3v1h-3zM10 17h4v1h-4zM16 17h3v1h-3zM24 17h1v1h-1zM26 17h2v1h-2zM2 18h2v1h-2zM13 18h1v1h-1zM15 18h2v1h-2zM19 18h2v1h-2zM22 18h2v1h-2zM25 18h2v1h-2zM28 18h1v1h-1zM4 19h2v1h-2zM7 19h1v1h-1zM11 19h3v1h-3zM16 19h2v1h-2zM19 19h1v1h-1zM21 19h1v1h-1zM23 19h2v1h-2zM3 20h1v1h-1zM5 20h2v1h-2zM8 20h3v1h-3zM20 20h4v1h-4zM25 20h1v1h-1zM29 20h1v1h-1zM1 21h1v1h-1zM3 21h5v1h-5zM11 21h1v1h-1zM15 21h4v1h-4zM20 21h1v1h-1zM23 21h5v1h-5zM9 22h2v1h-2zM13 22h2v1h-2zM20 22h2v1h-2zM1 23h7v1h-7zM9 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM21 23h1v1h-1zM23 23h7v1h-7zM1 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM11 24h1v1h-1zM13 24h5v1h-5zM19 24h1v1h-1zM21 24h1v1h-1zM23 24h1v1h-1zM29 24h1v1h-1zM1 25h1v1h-1zM3 25h3v1h-3zM7 25h1v1h-1zM9 25h2v1h-2zM12 25h5v1h-5zM19 25h3v1h-3zM23 25h1v1h-1zM25 25h3v1h-3zM29 25h1v1h-1zM1 26h1v1h-1zM3 26h3v1h-3zM7 26h1v1h-1zM9 26h1v1h-1zM13 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM25 26h3v1h-3zM29 26h1v1h-1zM1 27h1v1h-1zM3 27h3v1h-3zM7 27h1v1h-1zM9 27h5v1h-5zM15 27h1v1h-1zM17 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM25 27h3v1h-3zM29 27h1v1h-1zM1 28h1v1h-1zM7 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM18 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM29 28h1v1h-1zM1 29h7v1h-7zM11 29h1v1h-1zM13 29h1v1h-1zM16 29h5v1h-5zM23 29h7v1h-7z"/></svg>
+          </div>
+          <span data-i18n="final.qr">Scan with your<br>iPhone camera</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="row">
+      <a class="brand" href="#top"><img src="assets/brand/icon-96.webp" width="32" height="32" alt="" loading="lazy"><span>Flow IPTV</span></a>
+      <nav aria-label="Legal">
+        <a href="privacy.html" data-i18n="foot.privacy">Privacy</a>
+        <a href="support.html" data-i18n="foot.support">Support</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" data-i18n="foot.terms">Terms of Use</a>
+        <a href="https://apps.apple.com/app/id6790422753">App Store</a>
+      </nav>
+    </div>
+    <p class="disclaimer" data-i18n="foot.disclaimer">Flow IPTV is an independent media player and is not affiliated with any content provider. It provides no channels or content: you are responsible for the content you access and must hold the rights to view it.</p>
+    <p class="legal"><span>© 2026 Kévin Margueritte.</span> <span data-i18n="foot.tm">Apple, Apple TV, iPhone, iPad and App Store are trademarks of Apple Inc.</span></p>
   </div>
+</footer>
+
+<dialog class="vdialog" id="film-dialog" data-i18n-attr="aria-label:film.title.plain" aria-label="Flow IPTV film">
+  <figure class="dev iphone">
+    <div class="bezel"><div class="screen" style="aspect-ratio: 886 / 1920">
+      <video id="film-video" controls playsinline preload="none" width="590" height="1278"></video>
+    </div></div>
+  </figure>
+  <button class="close" type="button" data-close-film data-i18n-attr="aria-label:film.close" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+</dialog>
+
+<script src="i18n.js"></script>
+<script src="main.js"></script>
 </body>
 </html>
