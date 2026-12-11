@@ -22,9 +22,9 @@ shots=(
   iphone-home:640,400
 )
 # langue du site -> dossier des captures
-typeset -A shotloc=( fr fr-FR en en-US )
+typeset -A shotloc=( fr fr-FR en en-US de de-DE es es-ES it it pt pt-BR )
 # langue du site -> vidéo (les autres langues retombent sur l'anglais dans main.js)
-typeset -A vidloc=( fr fr-FR en en-US es es-ES de de-DE )
+typeset -A vidloc=( fr fr-FR en en-US es es-ES de de-DE it it pt pt-BR )
 
 if [[ $what == images || $what == all ]]; then
   for l in ${(k)shotloc}; do
@@ -54,7 +54,7 @@ if [[ $what == videos || $what == all ]]; then
     src=$PREV/${vidloc[$l]}/iphone.mp4
     [[ -f $src ]] || { print "absent : $src"; continue; }
     out=$SITE/assets/video; mkdir -p $out
-    t=$(awk '{print $2}' $PREV/${vidloc[$l]}/poster.txt 2>/dev/null || echo 1.6)
+    t=$(awk '$1=="iphone.mp4"{print $2}' $PREV/${vidloc[$l]}/poster.txt 2>/dev/null); t=${t:-1.6}
     ffmpeg -loglevel error -y -i $src -vf "scale=590:-2" -c:v libx264 -preset slow -crf 27 -profile:v high -pix_fmt yuv420p \
       -c:a aac -b:a 96k -movflags +faststart $out/flow-$l.mp4 || { print "vidéo illisible (en cours d'écriture ?) : $src"; rm -f $out/flow-$l.mp4; continue; }
     ffmpeg -loglevel error -y -ss $t -i $src -frames:v 1 -vf "scale=590:-2" $out/poster-$l.png

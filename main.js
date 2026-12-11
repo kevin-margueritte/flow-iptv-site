@@ -4,9 +4,9 @@
   var doc = document.documentElement;
   var DICT = window.FLOW_I18N || {};
   // Captures disponibles par langue (les autres langues utilisent les captures anglaises).
-  var SHOT_LOCALES = { fr: "fr", en: "en" };
-  // Vidéos disponibles (ajouter "de", "it", "pt" quand les fichiers assets/video/flow-xx.mp4 existent).
-  var VIDEO_LOCALES = ["fr", "en", "es"];
+  var SHOT_LOCALES = { fr: "fr", en: "en", de: "de", es: "es", it: "it", pt: "pt" };
+  // Vidéos disponibles (assets/video/flow-xx.mp4).
+  var VIDEO_LOCALES = ["fr", "en", "es", "de", "it", "pt"];
   var HTML_LANG = { en: "en", fr: "fr", de: "de", es: "es", it: "it", pt: "pt-BR" };
 
   // Textes anglais d'origine, lus dans la page, pour pouvoir revenir à l'anglais sans recharger.
